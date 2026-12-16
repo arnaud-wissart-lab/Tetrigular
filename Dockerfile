@@ -1,4 +1,4 @@
-FROM node:24.22.1-alpine AS build
+FROM node:24.24.0-alpine AS build
 WORKDIR /app
 
 COPY package*.json ./
@@ -16,7 +16,7 @@ RUN npm run build:prod \
     exit 1; \
   fi
 
-FROM nginx:alpine AS serve
+FROM nginx:1.31.9-alpine AS serve
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist-output/ /usr/share/nginx/html/
 

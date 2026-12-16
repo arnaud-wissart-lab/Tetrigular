@@ -52,10 +52,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Installer Node.js 24.22.1
+      - name: Installer Node.js 24.24.0
         uses: actions/setup-node@v7
         with:
-          node-version: '24.22.1'
+          node-version: '24.24.0'
           cache: npm
 
       - name: Installer les dépendances
